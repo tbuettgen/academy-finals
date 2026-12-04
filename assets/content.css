@@ -1,0 +1,32 @@
+/* Styles for lesson content blocks; shared by video slides and the site. */
+.lc p{margin:.35em 0}
+.lc ul,.lc ol{margin:.3em 0 .3em 1.2em;padding:0}
+.lc li{margin:.22em 0}
+.lc b,.lc strong{color:var(--hi)}
+.lc .formula .katex-display{margin:.2em 0}.lc .formula .katex{font-size:1.05em}.lc .formula{background:var(--panel);border-left:.18em solid var(--accent);border-radius:.3em;padding:.35em .8em;margin:.4em 0;overflow-x:auto}
+.lc .callout{background:var(--panel2);border:1px solid var(--accent);border-radius:.4em;padding:.4em .8em;margin:.4em 0}
+.lc .warn{background:var(--warnbg);border:1px solid var(--warn);border-radius:.4em;padding:.4em .8em;margin:.4em 0}
+.lc .given{background:var(--panel);border-radius:.4em;padding:.45em .8em;margin:.3em 0;font-size:.92em}
+.lc .work{font-variant-numeric:tabular-nums;margin:.25em 0;padding-left:.8em;border-left:.12em solid var(--line)}
+.lc .answer{display:inline-block;background:var(--okbg);border:1px solid var(--ok);color:var(--oktext);border-radius:.35em;padding:.2em .7em;margin:.35em 0;font-weight:650}
+.lc .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2em;align-items:start}
+.lc .small{font-size:.8em;color:var(--mute)}
+.lc table.t{border-collapse:collapse;margin:.4em 0;font-size:.88em;font-variant-numeric:tabular-nums}
+.lc table.t th,.lc table.t td{border:1px solid var(--line);padding:.22em .7em;text-align:right}
+.lc table.t th{background:var(--panel);color:var(--hi)}
+.lc table.t td:first-child,.lc table.t th:first-child{text-align:left}
+.lc table.t tr.total td{font-weight:700;border-top:2px solid var(--accent)}
+.lc .payoff,.lc .tree{margin:.3em 0}
+.lc .payoff-svg{width:100%;max-width:22em;display:block}
+.lc .tree-svg{width:100%;max-width:30em;display:block}
+.lc .wcap{font-size:.7em;color:var(--mute)}
+.payoff-svg .ax{stroke:var(--mute);stroke-width:2}
+.payoff-svg .grid{stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 6}
+.payoff-svg .tick,.payoff-svg .lab{fill:var(--mute);font-size:22px}
+.payoff-svg .tot{fill:none;stroke:var(--accent);stroke-width:6;stroke-linejoin:round}
+.payoff-svg .leg{fill:none;stroke-width:3;stroke-dasharray:10 8}
+.payoff-svg .leg0{stroke:#f59e0b}.payoff-svg .leg1{stroke:#34d399}.payoff-svg .leg2{stroke:#f472b6}.payoff-svg .leg3{stroke:#a78bfa}
+.tree-svg .edge{stroke:var(--mute);stroke-width:2.5}
+.tree-svg .node{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.tree-svg .node.hl{stroke:var(--accent);stroke-width:4}
+.tree-svg .ntext{fill:var(--text);font-size:27px}
