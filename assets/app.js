@@ -12,15 +12,22 @@
   }
   typeset();
 
-  // Home page: progress per course
+  // Progress: tick finished lessons, fill progress bars, point "continue" buttons at the next unfinished lesson
   const done = store.get('done', {});
-  document.querySelectorAll('.card[data-lesson]').forEach(c => { if (done[c.dataset.lesson]) c.classList.add('is-done'); });
-  document.querySelectorAll('section[data-course]').forEach(sec => {
-    const cards = [...sec.querySelectorAll('.card[data-lesson]')];
-    const n = cards.filter(c => done[c.dataset.lesson]).length;
-    const bar = sec.querySelector('.progress i'); if (bar) bar.style.width = (cards.length ? 100 * n / cards.length : 0) + '%';
-    const lab = sec.querySelector('[data-progress-label]'); if (lab) lab.textContent = n + ' of ' + cards.length + ' lessons done';
+  document.querySelectorAll('[data-lesson]').forEach(c => { if (done[c.dataset.lesson]) c.classList.add('is-done'); });
+  document.querySelectorAll('[data-ids]').forEach(el => {
+    const ids = el.dataset.ids.split(',').filter(Boolean);
+    const n = ids.filter(i => done[i]).length;
+    const bar = el.querySelector('.progress i'); if (bar) bar.style.width = (ids.length ? 100 * n / ids.length : 0) + '%';
+    const lab = el.querySelector('[data-progress-label]'); if (lab) lab.textContent = n + ' of ' + ids.length + (ids.length === 1 ? ' lesson done' : ' lessons done');
+    const go = el.querySelector('[data-continue]');
+    if (go && ids.length) {
+      go.href = (go.dataset.prefix || '') + (ids.find(i => !done[i]) || ids[0]) + '.html';
+      go.textContent = !n ? 'Start the first lesson' : n === ids.length ? 'All done: review from the start' : 'Continue with the next lesson';
+    }
   });
+  const side = document.querySelector('.side'), cur = side && side.querySelector('.sl.cur');
+  if (cur) side.scrollTop = cur.offsetTop - side.clientHeight / 2;
 
   window.initLesson = function (L) {
     const v = document.getElementById('v');
@@ -54,7 +61,11 @@
     upd();
     // done toggle
     const db = document.getElementById('done');
-    function paintDone() { const d = store.get('done', {}); if (db) { db.classList.toggle('on', !!d[L.id]); db.textContent = d[L.id] ? '✓ Lesson done' : 'Mark lesson done'; } }
+    function paintDone() {
+      const d = store.get('done', {});
+      if (db) { db.classList.toggle('on', !!d[L.id]); db.textContent = d[L.id] ? '✓ Lesson done' : 'Mark lesson done'; }
+      document.querySelectorAll('.sl[data-lesson="' + L.id + '"]').forEach(a => a.classList.toggle('is-done', !!d[L.id]));
+    }
     if (db) db.onclick = () => { const d = store.get('done', {}); if (d[L.id]) delete d[L.id]; else d[L.id] = 1; store.set('done', d); paintDone(); };
     paintDone();
     if (!v) return;
