@@ -23,7 +23,7 @@
     const go = el.querySelector('[data-continue]');
     if (go && ids.length) {
       go.href = (go.dataset.prefix || '') + (ids.find(i => !done[i]) || ids[0]) + '.html';
-      go.textContent = !n ? 'Start the first lesson' : n === ids.length ? 'All done: review from the start' : 'Continue with the next lesson';
+      go.textContent = !n ? (go.dataset.start || 'Start the first lesson') : n === ids.length ? 'All done: review from the start' : 'Continue with the next lesson';
     }
   });
   const side = document.querySelector('.side'), cur = side && side.querySelector('.sl.cur');
